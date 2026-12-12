@@ -14,9 +14,10 @@ const G = new Game($('#c')), S = new Sound(), acts = {}; G.snd = S; window.__g =
 // надписи: каждая буква живёт своей толщиной
 let sayT = 0;
 const UI = {
-  say(t) { const el = $('#say'); clearTimeout(sayT); if (!t) { el.classList.remove('on'); return; } el.innerHTML = ''; const w = document.createElement('span'); w.setAttribute('aria-hidden', 'true'); for (const word of t.split(' ')) { const s = document.createElement('span'); s.className = 'w'; for (const c of word) { const i = document.createElement('i'); i.textContent = c; i.style.animationDelay = (-Math.random() * 5).toFixed(2) + 's'; i.style.animationDuration = (2.4 + Math.random() * 2.6).toFixed(2) + 's'; s.append(i); } w.append(s, ' '); } el.append(w); $('#sr').textContent = t; el.classList.add('on'); sayT = setTimeout(() => el.classList.remove('on'), 5200); },
+  say(t, mid) { const el = $('#say'); clearTimeout(sayT); if (!t) { el.classList.remove('on'); return; } el.classList.toggle('mid', !!mid); el.innerHTML = ''; const w = document.createElement('span'); w.setAttribute('aria-hidden', 'true'); for (const word of t.split(' ')) { const s = document.createElement('span'); s.className = 'w'; for (const c of word) { const i = document.createElement('i'); i.textContent = c; i.style.animationDelay = (-Math.random() * 5).toFixed(2) + 's'; i.style.animationDuration = (2.4 + Math.random() * 2.6).toFixed(2) + 's'; s.append(i); } w.append(s, ' '); } el.append(w); $('#sr').textContent = t; el.classList.add('on'); sayT = setTimeout(() => el.classList.remove('on'), 5200); },
+  cut() { const el = $('#say'); clearTimeout(sayT); el.style.transition = 'none'; el.classList.remove('on'); void el.offsetWidth; el.style.transition = ''; },
   next(n) { G.enter(acts[n]); if (n === 'mirror') acts.mirror.enterFrom = 1; },
-  async credits() { const c = $('#credits'); c.hidden = false; c.classList.add('run'); await G.wait(13.2); c.classList.remove('run'); c.hidden = true; },
+  async credits() { const c = $('#credits'); c.hidden = false; const d = c.querySelector('div'), p = d.querySelector('p'); d.style.setProperty('--y', c.clientHeight / 2 - d.offsetTop - p.offsetTop - p.offsetHeight / 2 + 'px'); c.classList.add('run'); await G.wait(10.7); c.classList.add('out'); await G.wait(.5); c.classList.remove('run', 'out'); c.hidden = true; },
   end(second) { const e = $('#end'); e.hidden = false; $('#mir').hidden = second || !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && isSecureContext); requestAnimationFrame(() => e.classList.add('on')); document.body.classList.add('cur'); }
 };
 

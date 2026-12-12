@@ -23,7 +23,8 @@ button:focus-visible{outline:1px solid var(--bone);outline-offset:8px}
 #in:hover span,#end button:hover span{transform:scaleY(1.22)}
 #gate p{margin-top:6px;font-size:18px;font-weight:400;color:#b9ae9d;text-shadow:0 0 12px #000,0 0 4px #000}
 @keyframes breathe{0%,100%{font-weight:200}46%{font-weight:420}52%{font-weight:150}58%{font-weight:480}}
-#say{position:fixed;left:24px;right:24px;bottom:calc(env(safe-area-inset-bottom) + 13vh);text-align:center;font-size:clamp(38px,6.2vh,76px);line-height:.98;text-wrap:balance;opacity:0;transition:opacity .9s;pointer-events:none;text-shadow:0 0 34px #000,0 0 12px #000,0 0 3px #000}
+#say{position:fixed;left:24px;right:24px;max-width:12em;margin:0 auto;bottom:calc(env(safe-area-inset-bottom) + 13vh);text-align:center;font-size:clamp(38px,6.2vh,76px);line-height:.98;text-wrap:balance;opacity:0;transition:opacity .9s;pointer-events:none;text-shadow:0 0 34px #000,0 0 12px #000,0 0 3px #000}
+#say.mid{bottom:auto;top:50%;transform:translateY(-50%)}
 #say.on{opacity:1;transition-duration:.45s}
 #say .w{display:inline-block;white-space:nowrap}
 #say i{font-style:normal;animation:nerv 3s steps(14) infinite}
@@ -34,14 +35,14 @@ button:focus-visible{outline:1px solid var(--bone);outline-offset:8px}
 @keyframes drop{0%{transform:scaleY(0) translateY(0);opacity:0}45%{transform:scaleY(1);opacity:1}100%{transform:translateY(-34px) scaleY(.2);opacity:0}}
 #mute{position:fixed;right:calc(env(safe-area-inset-right) + 10px);top:calc(env(safe-area-inset-top) + 10px);width:44px;height:44px;display:grid;place-items:center;color:var(--bone);opacity:.42;transition:opacity .3s}
 #mute:hover,#mute:focus-visible{opacity:1}#mute .x,#mute[aria-pressed=true] .w{display:none}#mute[aria-pressed=true] .x{display:inline}
-#credits{position:fixed;inset:0;overflow:hidden;display:grid;justify-items:center;background:#000}
-#credits div{position:absolute;top:100%;width:min(88vw,520px);text-align:center}
-#credits.run div{animation:roll 13s linear forwards}
-@keyframes roll{to{transform:translateY(calc(-100% - 100vh))}}
+#credits{position:fixed;inset:0;overflow:hidden;display:grid;justify-items:center;background:#000;transition:opacity .45s}#credits.out{opacity:0}
+#credits div{position:absolute;top:44%;width:min(88vw,520px);text-align:center}
+#credits.run div{animation:roll 10s cubic-bezier(.4,.3,.55,1) forwards}
+@keyframes roll{0%{opacity:0;transform:none}7%{opacity:1}100%{opacity:1;transform:translateY(var(--y))}}
 #credits dl{display:grid;grid-template-columns:1fr 1fr;gap:16px 22px;font-size:28px;line-height:1.05;align-items:baseline}
 #credits dt{text-align:right;color:var(--ash)}#credits dd{text-align:left;font-weight:400}
-#credits p{margin-top:22vh;font-size:46px;line-height:1;padding-bottom:30vh}
-#end{position:fixed;inset:0;display:grid;align-content:center;justify-items:center;gap:10px;background:#000;text-align:center;padding:24px;opacity:0;transition:opacity 2.2s}
+#credits p{margin-top:46vh;font-size:46px;line-height:1}
+#end{position:fixed;inset:0;display:grid;align-content:center;justify-items:center;gap:10px;background:#000;text-align:center;padding:24px;opacity:0;transition:opacity 1s}
 #end.on{opacity:1}
 #end p{font-size:clamp(44px,8vh,92px);line-height:.95;margin-bottom:26px;text-wrap:balance}
 #end button{font-size:clamp(28px,3.6vh,38px)}

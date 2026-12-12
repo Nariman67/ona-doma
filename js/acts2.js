@@ -140,9 +140,12 @@ export function mirror(G, S, UI) {
       A.end = true; G.locked = true; G.lookK = .55; const seq = ['clown_car', 'ghost', 'demon', 'clown_sit', 'zombie', 'momo_face']; S.play('riser', { v: .75 }); G.tween(4.6, k => { gu.tint.value = k; ml.intensity = .5 + .8 * k; G.base.fov = 56 - 9 * k; G.u.red.value = .35 * k; });
       for (let i = 0; i < 12; i++) { show(null); await G.wait(.07); show(seq[i % 6]); G.shake(.06 + i * .012); await G.wait(Math.max(.3, .56 - i * .03)); } A.still = true; G.torch.want = 0; G.torch.level = 0; ml.intensity = 0; show(null); G.u.red.value = 0; gu.tint.value = 0; S.hush(.08); S.ambient(0, .1); S.play('boom', { v: .7 }); await G.wait(1.6);
       G.u.mask.value = 0; show('n_curl'); gu.fog.value = 0; await G.wait(.5); G.torch.want = .42; ml.color.set(0xfff0dc); G.tween(2.4, k => { ml.intensity = .62 * k; G.base.fov = 47 + 5 * k; }); S.play('box', { v: .42 }); await G.wait(2.1);
-      UI.say('Всё это время за тобой ходила ты'); await G.wait(4.2); UI.say(''); await G.wait(.9); UI.say('Самая страшная здесь ты, Настя'); await G.wait(4.2); UI.say(''); await G.fade(1, 1.2); await G.wait(.4); await UI.credits(); S.hush(1.2); await G.wait(2.6);
+      UI.say('Из всех лиц в этом доме моё любимое\u00a0— твоё'); await G.wait(4.8); UI.say(''); await G.wait(.9); UI.say('Ты самая красивая, Настя'); await G.wait(5); UI.say(''); await G.fade(1, .8); G.wait(3.4).then(() => S.play('box', { v: .32 })); await UI.credits(); S.hush(1.6);
+      // пустого чёрного экрана быть не должно: гость решит, что это конец, и закроет. Слова держат до самого крика
+      UI.say('Подожди, это ещё не всё', true); S.heart(.5); await G.wait(1.4); S.heart(.6); await G.wait(1.5); UI.say(''); await G.wait(.4);
+      UI.say('Наклонись ближе, скажу секрет', true); await G.wait(.9); S.heart(.7); await G.wait(.5); S.play('w_nastya', { v: .6 }); await G.wait(.6); S.heart(.8); await G.wait(1.5);
       // после титров
-      G.enterLite && G.enterLite(); show(null); G.u.dark.value = 0; G.torch.want = 1; await J.run(G, S, { snd: 'shriek', from: 1.6, hold: .95 }); S.hush(.4); await G.wait(1.1); UI.end();
+      G.enterLite && G.enterLite(); show(null); UI.cut(); G.u.dark.value = 0; G.torch.want = 1; await J.run(G, S, { snd: 'shriek', from: 1.6, hold: .95 }); S.hush(.4); await G.wait(.5); UI.end();
     },
     // живое зеркало: камера телефона, картинка никуда не уходит
     async live(stream) {
